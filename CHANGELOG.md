@@ -1,5 +1,98 @@
 # Changelog
 
+## [0.8.3](https://github.com/dmccaffery/evolve/compare/v0.8.6...v0.8.3) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **grade:** harness.EvalRunner loses JudgeSpec and model.JudgeInput is removed; the LLM judge now reuses the eval posture.
+
+### Features
+
+* --remote executes runs on a patchy cluster ([d6e8a0b](https://github.com/dmccaffery/evolve/commit/d6e8a0b489465579231fa490eca4aeb4c6dd7483))
+* **agui:** add an AG-UI 1.0 client for hosted-agent conversations ([7124968](https://github.com/dmccaffery/evolve/commit/712496864b4b85d0debb3090d146e006749076ca))
+* **cli:** select agent endpoints with --endpoint ([0d20ad9](https://github.com/dmccaffery/evolve/commit/0d20ad93e6325a35f892f891ab348ef8e247dd85))
+* **evalspec:** add agent suites and new assertion fields ([2601464](https://github.com/dmccaffery/evolve/commit/26014645c5c16e3d133c427499ae34dc6f058ee0))
+* evolve login via OIDC device-grade PKCE ([c3950b0](https://github.com/dmccaffery/evolve/commit/c3950b0b0570e7687300bce4d4f3446ca77efc14))
+* evolve-runner images for the patchy fleet ([2d1267e](https://github.com/dmccaffery/evolve/commit/2d1267e24a8992379d6fa6c9fc9f1f9c8f701516))
+* exec-unit, the hidden in-pod verb ([0146d14](https://github.com/dmccaffery/evolve/commit/0146d1458856b594765e3c4c961b0a77f11f23a7))
+* **grade:** batch llm judging into one full-tool session per case ([766db64](https://github.com/dmccaffery/evolve/commit/766db64c4079647185217d253aa3f71ff43942dd))
+* **grade:** grade tool counts and sequences, state, HITL, outcome, and conformance ([f424b87](https://github.com/dmccaffery/evolve/commit/f424b87955cd8ad91e2d9590e3ea3a0dca5d2f30))
+* **harness:** capture tool results from claude and codex ([38e88b1](https://github.com/dmccaffery/evolve/commit/38e88b16990820f672109721e6b2c182ff9fe098))
+* **layout:** detect hosted-agent repositories ([8e41b16](https://github.com/dmccaffery/evolve/commit/8e41b164135cd4cad928fa7a3708b5aa84679b60))
+* **model:** add grok-4.6 to the model registry ([095a466](https://github.com/dmccaffery/evolve/commit/095a4666d25cb9120ede4dfe7c3701798ddc62c3))
+* **model:** refresh the registry with the latest vendor models ([7891c1f](https://github.com/dmccaffery/evolve/commit/7891c1f629a6ab411131295c2ac074039c51fe7a))
+* **release:** sign and notarize macOS binaries ([22b12c1](https://github.com/dmccaffery/evolve/commit/22b12c1b4bcf3ef929c04fb8edc56c514585be48))
+* **remote:** wire contract and the Reporter seam ([eb16e98](https://github.com/dmccaffery/evolve/commit/eb16e98a950b8410830a22f8235fdf3c980a5f9a))
+* **report:** report agent repositories ([e113aaa](https://github.com/dmccaffery/evolve/commit/e113aaa2b4a0aaae99b936bd18cf8accd4f11ff4))
+* **run:** AssumeRunnable defers CLI eligibility to the server ([1429cc8](https://github.com/dmccaffery/evolve/commit/1429cc8be7de072e8832a800663ebebbefc66bbd))
+* **run:** run agent suites against hosted endpoints ([38026b6](https://github.com/dmccaffery/evolve/commit/38026b6fb8c54c23f35340d3a033f580ffe7882a))
+
+
+### Bug Fixes
+
+* **deps:** bump go to 1.27.4 ([e039a3c](https://github.com/dmccaffery/evolve/commit/e039a3ccda5c8fb99a8498d376897ac1212517b9))
+* **deps:** update bitwise-media-group/github-workflows action to v6.2.0 ([#148](https://github.com/dmccaffery/evolve/issues/148)) ([cb0e0cf](https://github.com/dmccaffery/evolve/commit/cb0e0cfe65d2084d93a78dd6bc1c96cd372c5f7a))
+* **deps:** update bitwise-media-group/github-workflows action to v6.3.0 ([#231](https://github.com/dmccaffery/evolve/issues/231)) ([8be1dd9](https://github.com/dmccaffery/evolve/commit/8be1dd9ffb5dee4ed2d7eaa4826b5bd80f5c7e48))
+* **deps:** update bitwise-media-group/github-workflows action to v7.0.1 ([#315](https://github.com/dmccaffery/evolve/issues/315)) ([9f6d5d4](https://github.com/dmccaffery/evolve/commit/9f6d5d4a83ad340e103cae8d7dd6e170bcdd9de2))
+* **deps:** update bitwise-media-group/github-workflows action to v8 ([#319](https://github.com/dmccaffery/evolve/issues/319)) ([dfbfb90](https://github.com/dmccaffery/evolve/commit/dfbfb90d3894a88bbd35ec0dd0a416f59eb7974d))
+* **deps:** update bitwise-media-group/github-workflows action to v8.0.1 ([#373](https://github.com/dmccaffery/evolve/issues/373)) ([dbf0abb](https://github.com/dmccaffery/evolve/commit/dbf0abb1e3afcdae89bb0a94881fe8a7997903df))
+* **deps:** update bitwise-media-group/github-workflows action to v8.1.0 ([#417](https://github.com/dmccaffery/evolve/issues/417)) ([f50e8b1](https://github.com/dmccaffery/evolve/commit/f50e8b14308b7fc0be877704528a5ec8da2b62f9))
+* **deps:** update bitwise-media-group/github-workflows action to v8.1.1 ([#432](https://github.com/dmccaffery/evolve/issues/432)) ([0c29401](https://github.com/dmccaffery/evolve/commit/0c29401b4c3f59154e01949a2411a25b288ff67d))
+* **deps:** update bitwise-media-group/github-workflows action to v8.3.0 ([#456](https://github.com/dmccaffery/evolve/issues/456)) ([eaeb33d](https://github.com/dmccaffery/evolve/commit/eaeb33d147a67a16d7fe3f65d848e5d170d8631a))
+* **deps:** update bitwise-media-group/github-workflows action to v8.4.0 ([#490](https://github.com/dmccaffery/evolve/issues/490)) ([8e57dcb](https://github.com/dmccaffery/evolve/commit/8e57dcb06612ac17e1ff7271ccf8efa4b332f6bf))
+* **deps:** update bitwise-media-group/github-workflows action to v8.5.0 ([#543](https://github.com/dmccaffery/evolve/issues/543)) ([37d39c3](https://github.com/dmccaffery/evolve/commit/37d39c3ede5cadf5526eda77f38df01f108158ea))
+* **deps:** update bitwise-media-group/github-workflows action to v8.5.1 ([#584](https://github.com/dmccaffery/evolve/issues/584)) ([9dd2f85](https://github.com/dmccaffery/evolve/commit/9dd2f850bf74980c2c7afe12777abb04e8d5b395))
+* **deps:** update dependency preact to v11 ([#282](https://github.com/dmccaffery/evolve/issues/282)) ([e2ff87d](https://github.com/dmccaffery/evolve/commit/e2ff87d9cc975234b1e61b1d24c4b9d1a575f0ff))
+* **deps:** update github.com/tailscale/hujson digest to 91791f5 ([#592](https://github.com/dmccaffery/evolve/issues/592)) ([f89c1a2](https://github.com/dmccaffery/evolve/commit/f89c1a236da4fdb33e384cf7f0a04248d75de1aa))
+* **deps:** update github.com/tailscale/hujson digest to cb690bb ([#558](https://github.com/dmccaffery/evolve/issues/558)) ([6a0f9e6](https://github.com/dmccaffery/evolve/commit/6a0f9e6a181a352d0a4df2d1b8cfd3d646d6324f))
+* **deps:** update Go to 1.27.2 and golang.org/x/net to v0.60.0 ([234c7d7](https://github.com/dmccaffery/evolve/commit/234c7d72b22f022c06f582c2555bc371f906b1ae))
+* **deps:** update go to 1.27.5 ([41fada9](https://github.com/dmccaffery/evolve/commit/41fada962baa6b208a243930408ef5f11434f08f))
+* **deps:** update golang.org/x/net to v0.64.0 ([5d0455e](https://github.com/dmccaffery/evolve/commit/5d0455e1c3ee767799ac3342a38c045cd583e86f))
+* **deps:** update module charm.land/bubbles/v2 to v2.2.0 ([#178](https://github.com/dmccaffery/evolve/issues/178)) ([f14440a](https://github.com/dmccaffery/evolve/commit/f14440a54b62d4ce965253eba8ecda29368f9454))
+* **deps:** update module charm.land/bubbles/v2 to v2.2.1 ([#193](https://github.com/dmccaffery/evolve/issues/193)) ([af164bb](https://github.com/dmccaffery/evolve/commit/af164bbe9149bce9b61196d39eebe78034a85399))
+* **deps:** update module charm.land/bubbles/v2 to v2.2.2 ([#523](https://github.com/dmccaffery/evolve/issues/523)) ([fbd42e3](https://github.com/dmccaffery/evolve/commit/fbd42e378f1e3725c50a569dae143f0f915cad8a))
+* **deps:** update module charm.land/bubbletea/v2 to v2.0.10 ([#262](https://github.com/dmccaffery/evolve/issues/262)) ([18ba031](https://github.com/dmccaffery/evolve/commit/18ba031773399fc948bc4151b9bab2276e7de74b))
+* **deps:** update module charm.land/bubbletea/v2 to v2.0.9 ([#174](https://github.com/dmccaffery/evolve/issues/174)) ([d19ecf6](https://github.com/dmccaffery/evolve/commit/d19ecf6c72e730c05f278f6eb584a8b55a97cf4c))
+* **deps:** update module charm.land/bubbletea/v2 to v2.1.0 ([#331](https://github.com/dmccaffery/evolve/issues/331)) ([01dfc6d](https://github.com/dmccaffery/evolve/commit/01dfc6df1eb24a61af5b3b75ae008b2a6c414994))
+* **deps:** update module charm.land/bubbletea/v2 to v2.1.1 ([#415](https://github.com/dmccaffery/evolve/issues/415)) ([59145fd](https://github.com/dmccaffery/evolve/commit/59145fd0a05ebc9f1e77e9837d472c91fc46d574))
+* **deps:** update module charm.land/bubbletea/v2 to v2.1.2 ([#517](https://github.com/dmccaffery/evolve/issues/517)) ([e565a15](https://github.com/dmccaffery/evolve/commit/e565a1528d890cf8e2002d66970ddec91f1bf7e5))
+* **deps:** update module charm.land/bubbletea/v2 to v2.1.3 ([#547](https://github.com/dmccaffery/evolve/issues/547)) ([33aa344](https://github.com/dmccaffery/evolve/commit/33aa344a58c70a115f0efd1d7a943715f5cecd3d))
+* **deps:** update module charm.land/bubbletea/v2 to v2.2.0 ([#554](https://github.com/dmccaffery/evolve/issues/554)) ([5f16e83](https://github.com/dmccaffery/evolve/commit/5f16e83e8491ea139b2fd024ce9aa8d91a9088b4))
+* **deps:** update module charm.land/bubbletea/v2 to v2.3.0 ([#595](https://github.com/dmccaffery/evolve/issues/595)) ([82ed14f](https://github.com/dmccaffery/evolve/commit/82ed14f2fbc0658e70aa3f0042a9bed6f96f6116))
+* **deps:** update module charm.land/lipgloss/v2 to v2.1.0 ([#468](https://github.com/dmccaffery/evolve/issues/468)) ([ccc9218](https://github.com/dmccaffery/evolve/commit/ccc9218cc3cd683de704b67a9167d4df92564012))
+* **deps:** update module charm.land/lipgloss/v2 to v2.1.1 ([#500](https://github.com/dmccaffery/evolve/issues/500)) ([5f42021](https://github.com/dmccaffery/evolve/commit/5f4202151e324a49b69b063e4658f72bc5b02fe7))
+* **deps:** update module github.com/charmbracelet/x/ansi to v0.11.10 ([#518](https://github.com/dmccaffery/evolve/issues/518)) ([5974c32](https://github.com/dmccaffery/evolve/commit/5974c3219dad8f8752fdbc08e89526e069e0d292))
+* **deps:** update module github.com/coreos/go-oidc/v3 to v3.21.0 ([#224](https://github.com/dmccaffery/evolve/issues/224)) ([e8216f9](https://github.com/dmccaffery/evolve/commit/e8216f985e096073189591f0fc3c7413bf996846))
+* **deps:** update module github.com/coreos/go-oidc/v3 to v3.22.0 ([#572](https://github.com/dmccaffery/evolve/issues/572)) ([ecee330](https://github.com/dmccaffery/evolve/commit/ecee3302a936cb79d038f13d499365cde4fd1649))
+* **deps:** update module github.com/spf13/pflag to v1.1.0 ([#447](https://github.com/dmccaffery/evolve/issues/447)) ([4a2265f](https://github.com/dmccaffery/evolve/commit/4a2265f495e8077aeff6a83e96c92e4016468eb3))
+* **deps:** update module go.yaml.in/yaml/v3 to v3.0.6 ([#424](https://github.com/dmccaffery/evolve/issues/424)) ([78a9a27](https://github.com/dmccaffery/evolve/commit/78a9a2702a49f2aaeaa5ae6ed3f428adcad60217))
+* **deps:** update module go.yaml.in/yaml/v3 to v4 ([#440](https://github.com/dmccaffery/evolve/issues/440)) ([d19eee1](https://github.com/dmccaffery/evolve/commit/d19eee171a79f16a5086b84afae514f4bd38ec58))
+* **deps:** update module golang.org/x/oauth2 to v0.37.0 ([#237](https://github.com/dmccaffery/evolve/issues/237)) ([10ba797](https://github.com/dmccaffery/evolve/commit/10ba7978067dcb84bbf4b483461f1cd427a408ac))
+* **deps:** update module golang.org/x/oauth2 to v0.38.0 ([#448](https://github.com/dmccaffery/evolve/issues/448)) ([c2c413c](https://github.com/dmccaffery/evolve/commit/c2c413c0edbd9cc0adee6707f45c5fcde03d13d8))
+* **deps:** update module golang.org/x/sync to v0.23.0 ([#238](https://github.com/dmccaffery/evolve/issues/238)) ([80ed169](https://github.com/dmccaffery/evolve/commit/80ed169e1b05944d5559c67e494e318a0fa84b69))
+* **deps:** update module golang.org/x/sync to v0.24.0 ([#318](https://github.com/dmccaffery/evolve/issues/318)) ([874a7ca](https://github.com/dmccaffery/evolve/commit/874a7ca87d27e3c1533b06b2d0cda8f655783e6c))
+* **deps:** update module golang.org/x/sync to v0.25.0 ([#449](https://github.com/dmccaffery/evolve/issues/449)) ([8ddc4e5](https://github.com/dmccaffery/evolve/commit/8ddc4e51ac7e306472a627cb18935493f2a25404))
+* **deps:** update module golang.org/x/term to v0.46.0 ([#248](https://github.com/dmccaffery/evolve/issues/248)) ([f80d024](https://github.com/dmccaffery/evolve/commit/f80d024447308a517273992ebe96dd1036fe7d73))
+* **deps:** update module golang.org/x/term to v0.47.0 ([#337](https://github.com/dmccaffery/evolve/issues/337)) ([f2046b8](https://github.com/dmccaffery/evolve/commit/f2046b80c0c9e07b123d802ecf478abe35a5d40f))
+* **deps:** update module golang.org/x/term to v0.48.0 ([#469](https://github.com/dmccaffery/evolve/issues/469)) ([e368352](https://github.com/dmccaffery/evolve/commit/e368352b9660bae316a303f89a0fd7637e7cd59f))
+* **deps:** update module golang.org/x/term to v0.49.0 ([#597](https://github.com/dmccaffery/evolve/issues/597)) ([781514f](https://github.com/dmccaffery/evolve/commit/781514f59774f6b938646ddfbd4590457011ab48))
+* **deps:** update opentelemetry-go monorepo ([#199](https://github.com/dmccaffery/evolve/issues/199)) ([bf24d40](https://github.com/dmccaffery/evolve/commit/bf24d40495dd15b428d625f42ba7c92bbd9f6fef))
+* **deps:** update opentelemetry-go monorepo to v1.48.0 ([#573](https://github.com/dmccaffery/evolve/issues/573)) ([7157366](https://github.com/dmccaffery/evolve/commit/7157366bcdf7ce60e9a8264aaf667b982e3001df))
+* **deps:** update opentelemetry-go-contrib monorepo ([#201](https://github.com/dmccaffery/evolve/issues/201)) ([b6b1ccc](https://github.com/dmccaffery/evolve/commit/b6b1ccc757c1219e1506ea63f962fd4800bb6170))
+* **deps:** update opentelemetry-go-contrib monorepo ([#292](https://github.com/dmccaffery/evolve/issues/292)) ([0a73d30](https://github.com/dmccaffery/evolve/commit/0a73d300a9ac270ba09c1c69b63f009f434d77e3))
+* **deps:** update opentelemetry-go-contrib monorepo ([#579](https://github.com/dmccaffery/evolve/issues/579)) ([efdf035](https://github.com/dmccaffery/evolve/commit/efdf035c81e3ab8bffbf5162569a12130e2f2593))
+* **docker:** move runner images from debian to wolfi-base ([8c87491](https://github.com/dmccaffery/evolve/commit/8c87491b0580bcebf6500d5d83b965987ab69fe7))
+* **docs:** isolate GitHub source facts per site in sessionStorage ([0dd5e73](https://github.com/dmccaffery/evolve/commit/0dd5e738497bceab668f4a29871e70974c01c598))
+* fetch copilot from GitHub releases with renovate-managed digests ([b89d989](https://github.com/dmccaffery/evolve/commit/b89d9896d51ef5e7f11410d6df24157425bfc730))
+* **release:** cosign the darwin binaries after notarization ([2bbc425](https://github.com/dmccaffery/evolve/commit/2bbc4259e16c68e84afa448f3c9a944c5d0b9fea))
+* **release:** pass mise trust through to the goreleaser sbom commands ([d14256b](https://github.com/dmccaffery/evolve/commit/d14256b4db0fd14e84c08d237b73ed26ffb2b00b))
+
+
+### Continuous Integration
+
+* **release:** publish the homebrew cask via an app token pull request ([41cdce7](https://github.com/dmccaffery/evolve/commit/41cdce7baef78937882cc16a36bb2059f5a108de))
+
 ## [0.8.6](https://github.com/bitwise-media-group/evolve/compare/v0.8.5...v0.8.6) (2026-11-16)
 
 
